@@ -1,0 +1,194 @@
+
+/* FONTS & VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338ca;
+    --success: #10B981;
+    --success-hover: #059669;
+    --danger: #EF4444;
+    --danger-hover: #DC2626;
+    --bg-color: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    color: var(--text-main);
+    margin-top: 0;
+    font-weight: 700;
+}
+
+h1 { font-size: 28px; letter-spacing: -0.5px; margin-bottom: 24px; }
+h3 { font-size: 18px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-top: 30px; margin-bottom: 15px; }
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+a:hover { color: var(--primary-hover); }
+
+/* CONTAINER "CARD" */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+/* Center Login Page */
+.login-container .container {
+    max-width: 400px;
+    margin-top: 80px;
+    text-align: center;
+}
+
+/* FORMS & INPUTS */
+form {
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0 20px 0;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.2s;
+    background: #F9FAFB;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* BUTTONS */
+button {
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+button:active { transform: translateY(0); }
+
+/* Color Variants */
+.btn-danger { background-color: var(--danger); }
+.btn-danger:hover { background-color: var(--danger-hover); }
+
+.btn-success { background-color: var(--success); }
+.btn-success:hover { background-color: var(--success-hover); }
+
+/* LISTS & ITEMS "Card rows" */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+li:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Text inside list items */
+li span {
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+/* Small adjustments for inline forms in lists */
+li form {
+    margin: 0;
+}
+
+li button {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin-left: 10px;
+}
+
+/* NAVIGATIONs */
+.menu {
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--text-muted);
+}
+
+.menu a:hover {
+    color: var(--primary);
+}
+
+.error-msg {
+    background-color: #FEF2F2;
+    color: var(--danger);
+    border: 1px solid #FECACA;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: left;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0;
+}
