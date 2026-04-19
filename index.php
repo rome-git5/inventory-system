@@ -140,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php echo csrf_field(); ?>
             <input type="text" name="username" placeholder="Username" required autocomplete="off">
             <input type="password" name="password" placeholder="Password" required>
-            <button type="submit">Login to Dashboard</button>
+            <button type="submit">Login</button>
         </form>
 
         <div class="footer-text">
