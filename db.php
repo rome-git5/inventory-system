@@ -1,45 +1,66 @@
 <?php
-$host = 'localhost';
-$db   = 'inventory_system';
-$user = 'root';
-$pass = '';
-$charset = 'utf8mb4';
-
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-try {
-    $conn = new mysqli($host, $user, $pass, $db);
-    $conn->set_charset($charset);
-} catch (\mysqli_sql_exception $e) {
-    throw new \mysqli_sql_exception($e->getMessage(), $e->getCode());
+// Start the session at the very beginning so $_SESSION is available everywhere
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-// SECURITY FUNCTIONS
+$host = "localhost";
+$user = "root"; // Default XAMPP user
+$pass = "";     // Default XAMPP password
+$dbname = "inventory_system";
 
-// 1. Prevent XSS (Cross-Site Scripting)
-function e($string) {
-    return htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
-}
+$conn = new mysqli($host, $user, $pass, $dbname);
 
-// 2. Hash IDs (Hide numbers in URL) - Simple obfuscation for school project
-function encode_id($id) {
-    return base64_encode($id * 54321); // Simple multiplication + base64
-}
-function decode_id($hash) {
-    $num = base64_decode($hash);
-    return is_numeric($num) ? $num / 54321 : 0;
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
 
-// 3. CSRF Protection
-if (session_status() === PHP_SESSION_NONE) session_start();
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+// --- SECURITY HELPER FUNCTIONS ---
+
+// Sanitize output (e)
+function e($text) {
+    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 }
+
+// CSRF field
 function csrf_field() {
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
     return '<input type="hidden" name="csrf_token" value="' . $_SESSION['csrf_token'] . '">';
 }
+
+// CSRF validation
 function check_csrf() {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die("CSRF Validation Failed");
+        die("CSRF token validation failed.");
     }
 }
-?>
+
+// simple ID encoding/decoding
+function encode_id($id) {
+    return base64_encode($id);
+}
+
+function decode_id($hash) {
+    return base64_decode($hash);
+}
+
+// activity logging function
+function log_activity($conn, $action) {
+    // check if there is an active session to pull user data from
+    if (isset($_SESSION['user_id'])) {
+        $user_id  = $_SESSION['user_id'];
+        $username = $_SESSION['username'] ?? 'System';
+        $role     = $_SESSION['role'] ?? 'N/A';
+
+        // use a prepared statement to prevent crashes and SQL injection
+        $stmt = $conn->prepare("INSERT INTO activity_logs (user_id, username, action, role) VALUES (?, ?, ?, ?)");
+        
+        if ($stmt) {
+            $stmt->bind_param("isss", $user_id, $username, $action, $role);
+            $stmt->execute();
+            $stmt->close();
+        }
+    }
+}
